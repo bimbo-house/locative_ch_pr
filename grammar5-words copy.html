@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在哪儿？ · Урок 5 · Ключи и цепочки слов</title>
+<style>
+:root{
+ --paper:#f8f6ec;--paper-deep:#e0e8da;--sheet:#fffdf6;--ink:#113e33;--muted:#455c52;
+ --berry:#a8233c;--pine:#086047;--gold:#86570e;--line:#a7b5a4;--faint:#d0dacc;
+ --bad:#9e1d29;--rose:#ffe1dd;--mint:#d9f4e3;
+ --kai:"Kaiti SC","STKaiti","KaiTi","楷体","BiauKai","Noto Serif SC","Songti SC","SimSun",serif;
+ --sans:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--sans)}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{background:linear-gradient(90deg,#527e651f 1px,transparent 1px),linear-gradient(#527e651f 1px,transparent 1px);background-size:45px 45px}
+body:after{background:radial-gradient(ellipse at 86% 9%,#f6cc724a,transparent 42%),radial-gradient(ellipse at 10% 70%,#75bfaa44,transparent 45%)}
+.wm{position:fixed;bottom:-60px;right:-30px;font:900 360px/1 var(--kai);color:#1d67480d;z-index:-1;pointer-events:none}
+h1,h2,h3,p{margin:0}
+button,a,summary{touch-action:manipulation;cursor:pointer;color:inherit;transition:background .16s,border-color .16s,color .16s}
+button{font:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px;min-width:44px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #086047;outline-offset:3px}
+button:disabled{cursor:default}
+a{text-decoration:none}
+[lang=zh-Hans]{font-family:var(--kai)}
+.bar{position:sticky;top:0;z-index:5;background:#103f35fb;backdrop-filter:blur(8px);color:#fffaf0;border-bottom:2px solid #d5ab58}
+.bar-in,.wrap{max-width:1080px;margin:auto}
+.bar-in{display:flex;align-items:center;gap:14px;padding:6px 0}
+.brand{font-size:19px;font-weight:bold;white-space:nowrap}
+progress{--paper-deep:#376057;--pine:#f5ce71;appearance:none;flex:1;min-width:30px;width:auto;height:9px;border:1px solid #92afa0;border-radius:20px;overflow:hidden;background:var(--paper-deep);color:var(--pine)}
+progress::-webkit-progress-bar{background:var(--paper-deep)}
+progress::-webkit-progress-value{background:var(--pine)}
+progress::-moz-progress-bar{background:var(--pine)}
+#score{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font:700 14px/1.2 var(--sans);border:1.4px solid var(--ink);border-radius:40px;padding:7px 16px;background:#fffdf6ef}
+.bar .pill{background:transparent;border-color:#95b9a8;font-size:13px;min-height:36px;padding:6px 14px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{padding:0 24px 60px 92px}
+header{padding:39px 0 0;display:grid;grid-template-columns:1fr auto;column-gap:24px}
+.stamp{color:var(--berry);border:2.5px solid currentColor;font-size:12px;letter-spacing:.21em;font-weight:800;transform:rotate(-2.5deg);justify-self:start;padding:5px 13px;margin:0 0 16px}
+h1{grid-column:1;font-size:clamp(48px,7vw,82px);font-weight:700;line-height:1.05}
+.subtitle{grid-column:1;color:var(--pine);font-size:clamp(15px,2vw,19px);font-weight:800;letter-spacing:.13em;margin-top:8px;text-transform:uppercase}
+.time{grid-column:2;grid-row:1/4;align-self:center;text-align:center;margin-right:18px}
+.time b{display:block;color:var(--berry);font-size:clamp(38px,4.7vw,65px);letter-spacing:-.05em;line-height:1.12}
+.time span{display:block;font-size:12px;letter-spacing:.14em;padding:8px 0;margin-top:8px;border-block:1px solid #be912f;color:var(--pine)}
+nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:24px}
+nav a{display:flex;align-items:center;gap:9px;background:#fffdf6ef;border:1px solid var(--line);border-top:3px solid var(--tone);padding:10px 14px;font-weight:600;font-size:15px}
+nav b{font-size:21px;color:var(--tone);line-height:1}
+.count{font:700 13px/1.5 var(--sans);color:var(--muted);white-space:nowrap;margin-left:auto}
+.one{--tone:var(--berry);--tint:#fcf0e2}
+.two{--tone:var(--pine);--tint:#e3f2e9}
+.three{--tone:var(--gold);--tint:#faf0d5}
+.trim{grid-column:1/-1;height:10px;margin-top:20px;border-block:1px solid #c49b4c;background:repeating-linear-gradient(-52deg,#a8233c 0 8px,#fffbed 8px 13px,#d8aa4d 13px 15px,#fffbed 15px 20px,#145943 20px 28px,#fffbed 28px 33px,#d8aa4d 33px 35px,#fffbed 35px 40px)}
+section{margin-top:54px;position:relative}
+section:before{content:"";position:absolute;left:-58px;top:8px;bottom:8px;width:26px;background:radial-gradient(circle 7px at 13px 13px,var(--paper-deep) 6px,#829789 7px,transparent 8px) repeat-y;background-size:26px 88px}
+.heading{display:flex;gap:14px;align-items:center}
+.section-num{display:grid;place-items:center;width:44px;height:44px;border:1.8px solid var(--ink);border-radius:50%;color:var(--tone);background:var(--sheet);font-size:23px;font-weight:bold;flex:none}
+h2{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.022em}
+.instructions{color:var(--muted);max-width:840px;font-size:15px;margin:10px 0 18px}
+.instructions b{color:var(--ink)}
+.panel{position:relative;border:1.8px solid #3e6153;background:#fffef8f5;box-shadow:6px 6px 0 #16473222;padding:6px 24px 16px}
+.panel:before{content:"";position:absolute;top:-2px;left:24px;width:90px;height:5px;background:var(--tone)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px}
+.item{position:relative;padding:22px 0;border-bottom:1px dashed #bac6b8;min-width:0;break-inside:avoid}
+.item-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.num{font:700 13px/1.3 var(--sans);letter-spacing:.06em;color:var(--tone);border-bottom:2px solid var(--tone);padding-bottom:1px}
+.result{font-size:17px;font-weight:600;color:var(--pine);line-height:1.35;min-height:24px;flex:1}
+.result.err{color:var(--bad)}
+.help{margin:-10px 0 -10px auto;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 5px;background:none;border-color:transparent;color:var(--tone);font:16px var(--kai)}
+.help[aria-expanded=true]{background:var(--tint)}
+.note{background:var(--tint);padding:9px 13px;color:var(--ink);font-size:19px;margin-top:14px;border-left:3px solid var(--tone)}
+.word{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.paper{--box:clamp(60px,6vw,78px);display:grid;grid-template-columns:repeat(2,var(--box));width:fit-content;flex:none}
+.cell{display:grid;place-items:center;width:var(--box);height:var(--box);font:500 calc(var(--box)*.78)/1 var(--kai);border:1.3px solid #8ea89a;position:relative;color:var(--ink);background-color:#fff;isolation:isolate;border-radius:0;padding:0}
+.cell:nth-child(even){border-left:0}
+.cell:before,.cell:after{content:"";position:absolute;z-index:-1;inset:50% 0 auto;border-top:1px dashed #d7ddd4;pointer-events:none}
+.cell:after{inset:0 auto 0 50%;border:0;border-left:1px dashed #d7ddd4}
+.blank{color:var(--tone);background-color:var(--tint)}
+.cell:empty:after{border-color:#bfcab8}
+.pick{display:grid;grid-template-columns:auto repeat(3,minmax(44px,1fr));gap:8px;align-items:center;flex:1;max-width:245px}
+.label{font-size:17px;white-space:nowrap;color:var(--muted);padding-right:3px}
+.tile{font:26px/1.15 var(--kai);padding:4px;background:#f2f6ee;border-color:#98ae9f;color:var(--ink)}
+.tile[aria-pressed=true],.active{color:white;background:var(--ink);border-color:var(--ink)}
+.tile.yes,.cell.yes,.gap.yes{background:var(--mint);border-color:#388460;color:var(--pine)}
+.tile.no,.cell.no,.gap.no{background:var(--rose);border-color:#be5862;color:var(--bad)}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}
+.bottom strong{font-size:14px;color:var(--tone)}
+.primary{background:var(--tone,var(--ink));color:white;border-color:transparent}
+.chain .paper{--box:clamp(58px,5.5vw,71px);row-gap:5px}
+.mirror{color:var(--muted);background:#f5f7f0}
+.cell[data-active=true]{outline:2px solid var(--tone);outline-offset:-2px;z-index:1}
+.cell[data-num]:empty{font:600 16px var(--sans);color:var(--tone)}
+.cell[data-num]:empty:before{content:attr(data-num);inset:auto;z-index:1;border:0;background:var(--tint);padding:2px}
+.bank{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:8px;flex:1;max-width:230px}
+.bank .tile{min-height:50px}
+.chain .word{gap:20px;justify-content:space-evenly}
+.sub{font-size:19px;line-height:1.35;margin:19px 0 0}
+.sub+p{color:var(--muted);font-size:14px;margin-top:6px}
+.sentence{font-size:clamp(23px,2.1vw,28px);line-height:1.8;margin-bottom:12px}
+.gap{display:inline-grid;vertical-align:middle;place-items:center;margin:0 4px;min-width:1.55em;height:1.55em;border-bottom:2px solid var(--tone);background:var(--tint);line-height:1}
+.parts{display:flex;gap:8px;flex-wrap:wrap}
+.parts .tile{min-width:62px;padding:4px 14px}
+.build{display:grid;grid-template-columns:1fr;gap:0}
+.build .item{padding:18px 0}
+.build .item-head{margin-bottom:5px}.question{font-size:23px;margin:6px 0}.reading{font:15px/1.5 var(--sans);color:var(--muted);margin:9px 0 0;text-align:center}
+.build .tile{font-size:23px;min-width:48px;padding:6px 12px}
+.line{display:flex;flex-wrap:wrap;min-height:56px;gap:6px;align-items:center;border-bottom:1px dashed var(--line);margin:0 0 12px;padding:3px 0 8px}
+.line:empty:before{content:"";width:6px;height:28px;background:var(--line)}
+.line button{color:var(--ink);background:var(--tint);border-color:transparent}
+.pool button:disabled{color:#516b5e;border:1px dashed #a6bbaa;background:#f3f5ef}
+.build .particle{border-color:var(--berry);color:var(--berry)}
+.guide{margin:14px 0 18px;border:1px solid var(--line);background:#fffdf5e6}
+summary{font-size:14px;color:var(--tone);font-weight:bold;padding:11px 16px}
+.models{display:flex;gap:10px;flex-wrap:wrap;padding:6px 16px 16px}
+.models div{flex:1;min-width:210px;color:var(--muted);font-size:14px}
+.models p{font-size:25px;color:var(--ink);margin-bottom:4px}
+.models b{color:var(--berry)}
+footer{margin-top:45px;display:flex;flex-wrap:wrap;gap:15px;align-items:center;justify-content:space-between}
+footer strong{font-size:19px}
+#saveMsg{font-size:13px;color:var(--muted);margin-top:6px}
+dialog{max-width:min(400px,90vw);border:1.8px solid var(--ink);background:var(--sheet);color:var(--ink);padding:26px}
+dialog::backdrop{background:#113e3355}
+dialog p{margin:10px 0 20px}
+dialog form{display:flex;gap:10px;justify-content:end}
+@media(hover:hover){
+ .tile:not(:disabled):hover,.help:hover,nav a:hover,.line button:hover{border-color:var(--tone);box-shadow:0 0 0 1px var(--tone)}
+ .pill:hover,.bar .pill:hover{background:var(--ink);color:#fff}
+}
+@media(max-width:1120px){.bar-in{padding-inline:22px}.grid{column-gap:28px}.word{gap:12px}.pick{gap:6px}}
+@media(max-width:940px){.wrap{padding-inline:22px}section:before{display:none}.paper{--box:60px}.label{font-size:16px}.chain .word{gap:12px}}
+@media(max-width:790px){
+ .grid{grid-template-columns:1fr}.word,.chain .word{justify-content:space-evenly;gap:20px}.paper,.chain .paper{--box:74px}
+ .pick{gap:9px}.time{margin-right:0}nav a{padding:10px 7px;font-size:14px;gap:5px}.bar-in{gap:9px}
+ header{padding-top:30px}.item{padding:18px 0}.brand{font-size:16px}.panel{padding-inline:18px}
+}
+@media(max-width:610px){
+ .wrap{padding:0 14px 36px}.bar-in{padding:5px 13px;gap:8px}.brand{font-size:0}.brand:before{content:"汉语笔记";font-size:17px}
+ .bar .pill{min-height:44px;min-width:44px;padding:0 8px}.bar .pill span{display:none}.time{display:none}
+ header{display:block;padding-top:26px}.stamp{display:inline-block;font-size:10px;margin-bottom:14px}
+ h1{font-size:54px}.subtitle{font-size:14px}nav{gap:5px;margin-top:18px}nav a{flex-direction:column;text-align:center;padding:8px 2px;font-size:12px;justify-content:space-between}
+ nav .count{margin:0;font-size:12px}nav b{display:none}.trim{margin-top:15px}
+ section{margin-top:35px}.heading{gap:10px}.section-num{width:37px;height:37px;font-size:20px}h2{font-size:22px}
+ .instructions{font-size:14px;margin-bottom:14px}.panel{padding:2px 13px 14px;box-shadow:4px 4px 0 #16473222}
+ .paper,.chain .paper{--box:clamp(50px,14vw,70px)}.word,.chain .word{gap:12px}
+ .pick{grid-template-columns:auto repeat(3,minmax(44px,1fr));gap:6px}.label{font-size:15px;padding:0}
+ .bank{max-width:205px;gap:6px}.bank .tile{min-height:46px}.tile{font-size:24px}.result{font-size:16px}
+ .bottom .pill{font-size:13px;padding:7px 12px}.bottom strong{font-size:13px}.help{font-size:16px}
+ .build .tile{font-size:22px;padding:4px 9px}.sentence{font-size:23px}.models div{min-width:100%}
+}
+@media(max-width:389px){
+ .word:not(.chain .word){flex-direction:column;gap:12px}.pick{width:100%;max-width:270px}.word .paper{--box:62px}
+ .chain .word .paper{--box:46px}.chain .word{gap:8px}.bank{gap:5px}
+ .panel{padding-inline:10px}.bar-in{gap:6px}.bar .pill{padding:0 5px}.bottom{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+ body{background:white;color:black}.bar,.wm,.time,.trim,nav,.help,.guide,.bottom,footer,.note,section:before,body:before,body:after,.result,.stamp{display:none!important}
+ .wrap{max-width:none;padding:0}header{padding:0;display:block}h1{font-size:36px}.subtitle{font-size:15px}section{margin-top:20px}
+ section+section{break-before:page}.panel{box-shadow:none;padding:0 10px;background:white;border:none}.panel:before{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:0 20px}.word,.chain .word{flex-direction:row!important;gap:10px}
+ .paper,.chain .paper{--box:46px}.pick,.bank{grid-template-columns:repeat(3,1fr);gap:4px}.pick{grid-template-columns:auto repeat(3,1fr)}
+ .reading{display:none}.item{padding:10px 0}.item-head{margin-bottom:7px}.tile,.pool .tile,.bank .tile{min-width:31px;min-height:32px;padding:2px 5px;font-size:19px}
+ .build .item{padding:9px 0}.help{display:none}.line{min-height:36px}.sentence{font-size:21px}.sub{break-after:avoid}
+}
+.switches{display:flex;align-items:center;gap:7px;margin-left:auto}
+.switch.pill{background:#fffdf6;font-size:13px;padding:8px 13px;border-color:#627f70;color:var(--ink);min-height:36px}
+.switch.pill[aria-pressed=true]{color:white;background:var(--berry);border-color:var(--berry)}
+.switch.pill[aria-pressed=mixed]{background:#fff1d2;border-color:var(--berry);color:var(--berry);border-style:dashed}
+.switch.pill:hover{box-shadow:0 0 0 1px var(--berry)}
+.py,.tr{display:none;font:500 15px/1.35 var(--sans);margin-top:4px;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+.py{color:var(--berry)}
+.tr{color:var(--muted)}
+.with-py .py,.with-tr .tr{display:block}
+.tile .py,.tile .tr,.line .py,.line .tr,.label .py,.label .tr,.help .py,.help .tr,.given .py,.given .tr{font-size:13px;line-height:1.2}
+.tile[aria-pressed=true]:not(.yes,.no) :is(.py,.tr),.match[aria-pressed=true] :is(.py,.tr){color:white}
+.help{margin:-6px 0 -6px auto;flex:none}
+.help .py,.help .tr{margin-top:1px;font-size:12px}
+.label .py,.label .tr{font-size:12px}
+.note>div+div{margin-top:10px}
+.pick .tile,.bank .tile{min-width:0;padding:6px 2px}
+.pick .tile .py,.bank .tile .py{overflow-wrap:normal}
+.word-guide{display:none}
+:is(.with-tr,.with-py) .word{flex-wrap:wrap;justify-content:center;gap:14px}
+:is(.with-tr,.with-py) .word-guide:not([hidden]){display:block;flex-basis:100%;text-align:center}
+.word-guide .py,.word-guide .tr{font-size:16px;margin:2px 0}
+:is(.with-tr,.with-py) :is(.pick,.bank){max-width:100%;flex:1 1 270px;gap:7px}
+:is(.with-tr,.with-py) .pick{grid-template-columns:52px repeat(3,minmax(0,1fr))}
+:is(.with-tr,.with-py) .bank{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(.with-tr,.with-py) .label{white-space:normal}
+:is(.with-tr,.with-py) .label .tr{font-size:12px}
+:is(.with-tr,.with-py) .label{padding:0}
+:is(.with-tr,.with-py) .tile{min-height:48px}
+:is(.with-tr,.with-py) .result{font-weight:500;min-width:0}
+:is(.with-tr,.with-py) .item-head{margin-bottom:18px}
+:is(.with-tr,.with-py) .question{margin-bottom:14px}
+:is(.with-tr,.with-py) .parts .tile,.line button{padding-inline:10px}
+:is(.with-tr,.with-py) .parts .tile{max-width:100%}
+.pool .tile:disabled{opacity:.68}
+.solved .result .han+.py+.tr:has(+.han){margin-bottom:3px}
+.slot-task{display:flex;align-items:center;gap:20px}
+.given{background:var(--tint);border-bottom:3px solid var(--tone);min-width:68px;padding:8px;text-align:center;color:var(--tone);font-size:29px;line-height:1.1}
+.chunks{display:flex;align-items:center;gap:7px;font-size:27px;line-height:1.4;flex-wrap:wrap}
+.chunks .slot{border:1px dashed #899f8a;background:white;color:var(--muted);font:600 14px var(--sans);min-width:44px}
+.chunks .slot[aria-pressed=true]{border-style:solid;font:25px var(--kai)}
+.chunks .slot.yes{background:var(--mint);color:var(--pine)}
+.chunks .slot.no{background:var(--rose);color:var(--bad)}
+.solved .slot:not(.yes){display:none}
+.slot-guide :is(.py,.tr){margin-top:9px}
+.match-block{padding:0 0 16px;border-bottom:1px dashed var(--line)}
+.pair-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;margin-top:16px}
+.pair-grid>div{display:grid;grid-template-rows:repeat(6,1fr);gap:8px;min-width:0}
+.match{display:flex;align-items:center;text-align:left;gap:12px;min-height:56px;padding:9px 14px;font:22px/1.3 var(--kai)}
+.match small{font:700 13px var(--sans);color:var(--muted);white-space:nowrap;flex:none}
+.right .match{background:#fff4d8}
+.match[aria-pressed=true]{background:var(--ink);color:white}
+.match[aria-pressed=true] small{color:white}
+.match.yes{background:var(--mint);color:var(--pine);border-color:#68a58c}
+.match:not(:disabled):hover{border-color:var(--berry)}
+.pair-result{min-height:32px;margin-top:10px;color:var(--pine);font-size:20px}
+.pair-result.err{color:var(--bad)}
+.passage{padding:16px 21px;background:var(--tint);border-left:4px solid var(--tone);font:24px/1.6 var(--kai);margin:14px 0 0}
+.passage p{display:inline}
+:is(.with-tr,.with-py) .passage p{display:block}
+:is(.with-tr,.with-py) .passage p+p{margin-top:12px}
+.answers .tile{font-size:21px;padding:8px 12px}
+.answers{margin-top:14px}
+:is(.with-tr,.with-py) .answers{display:grid;grid-template-columns:1fr}
+:is(.with-tr,.with-py) .answers .tile{text-align:left}
+@media(min-width:791px){
+ :is(.with-tr,.with-py) .word{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+ :is(.with-tr,.with-py) .word-guide{min-height:28px}
+ :is(.with-tr,.with-py) :is(.pick,.bank){width:100%;max-width:370px}
+ :is(.with-tr,.with-py) .paper{--box:65px}
+}
+@media(max-width:940px){
+ .bar-in{gap:9px}.bar .pill{padding-inline:10px}
+ nav a{font-size:13px}
+}
+@media(max-width:790px){
+ .bar .pill:not(.switch) span,.brand{display:none}
+ .bar .pill{min-height:44px}
+ .heading{flex-wrap:wrap;gap:10px}
+ .heading h2{flex:1 1 220px}
+ .switches{margin-left:0}
+ .switch.pill{min-height:44px}
+ .pair-grid{gap:12px}
+ .match{font-size:20px;padding:8px;gap:7px}
+}
+@media(max-width:610px){
+ html{scroll-padding-top:68px}
+ .bar-in{padding:5px 9px;gap:5px}
+ .switches{gap:5px}
+ .switch.pill{font-size:12px;padding:6px 9px}
+ #score{font-size:12px;white-space:nowrap}
+ nav a{font-size:12px}
+ .heading .switches{width:100%;margin-top:2px}
+ .heading .switch.pill{font-size:13px;padding:6px 16px}
+ .slot-task{display:block}
+ .given{width:fit-content;display:flex;align-items:center;gap:9px;padding:5px 10px;margin-bottom:12px;min-width:0;font-size:24px}
+ .chunks{font-size:21px;gap:4px;display:block;line-height:2.55}
+ .chunks .slot{vertical-align:middle;margin:0 3px}
+ .chunks span{white-space:nowrap}
+ .match{font-size:18px;gap:3px;flex-direction:column;justify-content:center;align-items:flex-start}
+ .pair-grid{grid-template-columns:1.45fr 1fr;gap:8px}
+ .pair-grid>div{grid-template-rows:none;grid-auto-rows:auto;align-content:stretch}
+ .match small:empty{display:none}
+ .match .py,.match .tr{font-size:13px}
+ .passage{font-size:21px;padding:12px 14px}
+ .parts .tile{padding-inline:10px}
+ .answers .tile{font-size:20px}
+ :is(.with-tr,.with-py) :is(.pick,.bank){flex-basis:100%;max-width:375px}
+}
+@media(max-width:370px){
+ .bar-in{padding-inline:5px;gap:4px}
+ .bar .switch.pill{font-size:11.5px;padding:4px 6px}
+ .bar .pill:not(.switch){min-width:38px;padding-inline:5px}
+ progress{min-width:15px}
+ .heading h2{flex-basis:190px}
+}
+@media print{
+ .switches,.bar,.help,.pair-result{display:none!important}
+ .match-block,.passage,.slot-task{break-inside:avoid}
+ .match{font-size:17px}
+ .passage{font-size:20px}
+ .grid{grid-template-columns:1fr 1fr}
+}
+
+.sub[lang=ru]{font-family:var(--sans)}
+.instructions [lang=zh-Hans]{white-space:nowrap}
+:is(.with-tr,.with-py) .result .sol-pair{display:inline-flex;vertical-align:top;gap:8px;align-items:flex-start;max-width:90%}
+.sol-pair>span{display:inline-block;vertical-align:top}
+.sol-pair>i{font-style:normal;padding:0 4px}
+:is(.with-tr,.with-py) .sol-pair>span{min-width:0}
+:is(.with-tr,.with-py) .sol-pair :is(.tr,.py){font-size:14px}
+@media(max-width:610px){
+ :is(.with-tr,.with-py) .chain.solved .item-head{flex-wrap:wrap}
+ :is(.with-tr,.with-py) .chain.solved .result{order:3;flex:0 0 100%;margin-top:8px}
+ .pair-grid .match small{font-size:12px}
+ .heading .switches{gap:7px}
+}
+
+.bar .switch.pill{color:#fffaf0;border-color:#95b9a8;background:transparent}
+.bar .switch.pill[aria-pressed=true]{background:#f5ce71;border-color:#f5ce71;color:#103f35}
+.bar .switch.pill[aria-pressed=mixed]{background:#325749;color:#ffe0a2;border-color:#ffe0a2}
+.bar .pill:hover{border-color:#ffdc95;box-shadow:0 0 0 1px #ffdc95}
+.bar :focus-visible{outline-color:#ffe098}
+.stamp{background:#fffcf0a8}
+nav a.three{border-top-color:#c8912b}
+nav a:hover{background:#fff5da}
+.time b{color:var(--berry)}
+.section-num{border-color:var(--tone)}
+
+nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.time b{font-size:clamp(35px,4.6vw,60px)}
+.instructions{max-width:880px}
+.sources{font-size:13px;color:var(--muted);margin:22px 0 0;line-height:2}
+.sources a{text-decoration:underline;text-underline-offset:3px}
+.sources a:hover{color:var(--berry)}
+.keyinfo{padding:12px 14px;margin-top:16px;border:1px solid #d5bf89;border-left:4px solid #b38529;background:#fff7df;color:var(--ink);font:15px/1.48 var(--sans)}
+.keyinfo[hidden]{display:none}
+.keyhead{display:flex;align-items:center;gap:12px;margin:0 0 7px}
+.keyhead .shape{display:grid;place-items:center;min-height:48px;min-width:48px;font:38px/1 var(--kai);border:1px solid #d5bf89;background:#fffefa}
+.keyhead b{font:700 22px/1.35 var(--kai)}
+.keyhead .reading-name{color:#8f2336;font-weight:600;font-size:15px}
+.keyhead button{font:24px/1 var(--sans);margin:-7px -10px -7px auto;color:var(--muted);background:none;border:none}
+.keyhead button:hover{color:var(--berry)}
+.keyinfo p [lang=zh-Hans]{font:20px/1 var(--kai)}
+.keyinfo p strong{color:#744c0b}
+.pick .tile[data-key]{position:relative}
+.pick .tile[data-key]:after{content:"";position:absolute;top:5px;right:5px;width:4px;height:4px;background:currentColor;border-radius:100%;opacity:.48}
+.pick .tile[data-key] .py{overflow-wrap:anywhere;line-height:1.35}
+.pick .tile[data-key] .tr{line-height:1.35}
+@media(max-width:425px){.pick .tile :is(.py,.tr){font-size:12px}.pick .tile{padding-inline:1px}}
+@media(max-width:360px){:is(.with-tr,.with-py) .pick{grid-template-columns:repeat(3,minmax(0,1fr))}.pick .label{grid-column:1/-1;text-align:left}.pick .label .py,.pick .label .tr{margin-left:7px}.with-py .pick .label .py,.with-tr .pick .label .tr{display:inline}}
+:is(.with-tr,.with-py) .pick{grid-template-columns:49px repeat(3,minmax(0,1fr))}
+:is(.with-tr,.with-py) .label .py{font-size:11.5px}
+@media(max-width:610px){.time{display:none}.keyinfo{padding:10px;font-size:14px}.keyhead{gap:8px}.keyhead b{font-size:20px}.keyhead .reading-name{font-size:14px}}
+@media print{.keyinfo,.sources,.help,.switches{display:none!important}.grid{column-gap:17px}.item{padding:9px 0}.pick .tile,.bank .tile{padding:2px}.chain .word{gap:8px}}
+
+.chain-meanings{margin-top:12px}
+.chain-meanings[hidden]{display:none}
+.chain-meaning{padding:7px 10px;border-left:3px solid var(--pine);background:var(--mint);color:var(--pine)}
+.chain-meaning+.chain-meaning{margin-top:5px}
+.chain-meaning p{margin:0;font:600 15px/1.4 var(--sans)}
+.chain-meaning .han{font:23px/1.2 var(--kai)}
+.chain-meaning .character-meaning{margin-top:3px;color:var(--muted);font:13px/1.4 var(--sans)}
+.chain-meaning .character-meaning .han{font-size:18px}
+@media print{.chain-meanings{display:none!important}}
+</style>
+</head>
+<body id="top">
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="hint" viewBox="0 0 24 24"><path d="M9 18h6m-5 4h4m-5-7c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<div class="wm" aria-hidden="true" lang="zh-Hans">中</div>
+<div class="bar"><div class="bar-in">
+<a href="#top" class="brand" lang="zh-Hans">汉语笔记 · 在哪儿？</a>
+<progress id="progress" max="40" value="0" aria-label="Решено верно"></progress>
+<span id="score">0 / 40</span>
+<button class="pill" id="printPage" aria-label="Печать" title="Печать"><svg aria-hidden="true"><use href="#print"/></svg><span>Печать</span></button>
+<button class="pill" id="restart" aria-label="Сбросить ответы" title="Сбросить ответы"><svg aria-hidden="true"><use href="#reset"/></svg><span>Сбросить</span></button>
+</div></div>
+<div class="wrap">
+<header>
+<div class="stamp">КИТАЙСКИЙ · УРОК 5</div>
+<h1 lang="zh-Hans">在哪儿？</h1>
+<p class="subtitle">Где находится? · Словарь урока</p>
+<div class="time" aria-hidden="true"><b lang="zh-Hans">东南西北</b><span>ВОСТОК · ЮГ · ЗАПАД · СЕВЕР</span></div>
+<nav aria-label="Упражнения">
+<a class="one" href="#words"><b lang="zh-Hans">一</b> Ключи и слова <span class="count"></span></a>
+<a class="two" href="#chains"><b lang="zh-Hans">二</b> Цепочки слов <span class="count"></span></a>
+</nav>
+<div class="trim"></div>
+</header>
+<noscript>Чтобы выполнять задания, включите JavaScript в браузере.</noscript>
+<main>
+<section id="words" class="one">
+<div class="heading"><span class="section-num" lang="zh-Hans">一</span><h2>Ключи и слова</h2></div>
+<p class="instructions">В верхнем ряду выбери <b>ключ первого иероглифа</b>, в нижнем — <b>второй иероглиф</b> слова. Нажми на любой ключ, чтобы увидеть его китайское название, чтение и объяснение. Можно менять ответ.</p>
+<div class="panel">
+<div class="grid" lang="zh-Hans" id="radicals"></div>
+<div class="bottom"><strong></strong><a class="pill primary" href="#chains">К цепочкам <svg aria-hidden="true"><use href="#next"/></svg></a></div>
+</div>
+</section>
+<section id="chains" class="two">
+<div class="heading"><span class="section-num" lang="zh-Hans">二</span><h2>Цепочки слов</h2></div>
+<p class="instructions">Закончи верхнее слово. Его <b>последний иероглиф</b> появится в начале нижнего. Закончи и это слово. После каждого верного выбора под цепочкой появятся перевод собранного слова и значение иероглифа. Для замены нажми на клетку и выбери другой знак. Подсказки открываются кнопкой <b lang="zh-Hans">提示</b>.</p>
+<div class="panel">
+<div class="grid" lang="zh-Hans" id="links"></div>
+<div class="bottom"><strong></strong><a class="pill primary" id="review" href="#top">К началу</a></div>
+</div>
+</section>
+</main>
+<footer><div><strong id="summary" aria-live="polite"></strong><p id="saveMsg">Ответы сохраняются в этом браузере.</p></div><button class="pill" id="again">Пройти заново</button></footer>
+<div class="sources"><a target="_blank" rel="noopener" href="https://qisen.gitverse.site/base_grammar5/#dict">Словарь урока 5</a> · <a target="_blank" rel="noopener" href="https://www.zdic.net/hans/%E4%B8%AD">Словарь 汉典</a> · <a target="_blank" rel="noopener" href="https://cdn.xschu.com/zixunzhan/1772423081347%E4%B8%80%E5%B9%B4%E7%BA%A7%E4%B8%8B%E8%AF%AD%E6%96%87%E4%BA%BA%E6%95%99.pdf#page=125">Названия ключей</a></div>
+</div>
+<dialog id="confirm"><h3>Начать заново?</h3><p>Все ответы в этой тетради будут удалены.</p><form method="dialog"><button class="pill" value="cancel" autofocus>Отмена</button><button class="pill primary" value="reset">Сбросить</button></form></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const words=[["银行","钅","扌钅饣","堂局行","银□在学校旁边。"],["药店","艹","艹宀八","店近边","医院对面有一家药□。"],["饭馆","饣","氵扌饣","舍馆近","我们在饭□吃饭。"],["医院","匚","口匚工","店舍院","妈妈是医生，在医□工作。"],["超市","走","走方食","市馆边","我家附近有一个超□。"],["公园","八","宀艹八","流园舍","公□里有很多花。"],["操场","扌","钅扌木","场院店","学校的操□很大。"],["食堂","食","食走里","舍局堂","学生都在食□吃饭。"],["宿舍","宀","艹八宀","局舍边","我住在学生宿□。"],["机场","木","木扌氵","场园堂","飞机在哪儿？在机□。"],["邮局","阝","刂阝饣","间馆局","我去邮□寄信。"],["河流","氵","扌钅氵","流堂馆","地图上有山，也有河□。"],["左边","工","工口方","局边舍","← 猫在书包左□。"],["右边","口","寸工口","院场边","狗在书包右□。→"],["前面","刂","钅刂阝","面舍堂","我在老师后面，老师在我前□。"],["对面","寸","寸方八","园面堂","学校在这边，银行在对□。"],["旁边","方","食里方","院局边","我和姐姐坐在一起。她在我旁□。"],["附近","阝","刂阝钅","近园馆","书店离我家很近，就在我家附□。"],["里面","里","里食走","堂局面","书在书包里□。"],["中间","丨","工丨刂","间舍流","公园在学校和超市的中□。"]];
+const chains=[["大学校","园校饭书学流","哥哥在大□，我在小学。","老师和学生都在□□。"],["手机场","机字堂场书园","我的手□在书包里。","爸爸坐飞机去北京，我送他去□□。"],["超市场","边家场市舍园","我们去超□买面包。","妈妈去□□买菜。"],["外公园","公局边店园语","妈妈的爸爸是我的外□。","□□里有树，也有花。"],["女儿子","堂子字机近儿","我是爸爸妈妈的女□。","弟弟是爸爸妈妈的□□。"],["东北边","店北流学边机","↗ 东□","↑ □□"],["课本子","语园本局子堂","这是我的汉语课□。","我在□□上写汉字。"],["大家人","人舍机园家语","大□好！","爸爸、妈妈和姐姐都是我的□□。"],["西南边","间边语南流公","↙ 西□","↓ □□"],["汉语法","语近儿场店法","中国人说汉□。","“在”和“有”怎么用？这是□□问题。"],["王朋友","面友店朋机堂","他姓王，叫王□。","我们是好□□。"],["西北边","局家边舍北学","↖ 西□","↑ □□"],["书法语","法园近语朋堂","我用毛笔写字，学习书□。","法国人说□□。"],["大学生","生边流学馆局","姐姐在大□学汉语。","她不是老师，是□□。"],["口语法","店语舍机法朋","我想多说汉语，练习口□。","今天我们学□□，看“在”怎么用。"],["东南边","法边局本学南","↘ 东□","↓ □□"],["哪儿子","儿校场友子流","我的书在哪□？","他是我爸爸的□□，是我哥哥。"],["俄语法","馆舍语堂边法","俄罗斯人说俄□。","我有一本汉语□□书。"],["语法国","园国校朋法局","今天我们学汉语语□。","巴黎在□□。"],["法语法","边语堂学法局","安娜会说法□。","这个句子对吗？我们看看□□。"]];
+const keys={"钅":["金字旁","jīnzìpáng","металл","В составе сложного знака 金 часто сжимается до узкой формы слева. Ищи короткие штрихи над длинной чертой с крючком."],"扌":["提手旁","tíshǒupáng","рука","Узкая форма 手. Обрати внимание на вертикаль с крючком и короткий штрих, который идёт снизу вверх."],"饣":["食字旁","shízìpáng","еда","Боковая форма 食. Сверху видны косые штрихи, а снизу — длинная черта с загибом."],"艹":["草字头","cǎozìtóu","трава","Ищи вверху горизонтальную черту, которую пересекают две короткие черты. Ключ связан с растениями."],"宀":["宝盖头","bǎogàitóu","крыша","Над остальной частью знака словно висит крыша. Узнать её помогает точка сверху."],"八":["八字头","bāzìtóu","восемь","Две черты расходятся книзу. У обычной формы правая черта длиннее левой."],"氵":["三点水","sāndiǎnshuǐ","вода","Три отдельных штриха слева. Нижний направлен вверх. Это боковая форма 水."],"口":["口部","kǒubù","рот","Маленькая замкнутая рамка без штрихов внутри. Она может стоять сбоку или под другой частью знака."],"匚":["三框儿","sānkuàngr","открытая рамка","Рамка из трёх сторон. Верх, низ и левая сторона закрыты, а справа остаётся проём."],"工":["工部","gōngbù","работа","Две горизонтальные линии соединены вертикальной. Нижняя линия обычно длиннее верхней."],"走":["走字底","zǒuzìdǐ","идти","Узнай по длинной нижней черте, уходящей вправо. В составе сложного знака она может проходить под соседней частью."],"方":["方部","fāngbù","сторона","Начни с точки и горизонтальной черты вверху. Ниже идут загибающийся штрих и откидная черта влево."],"食":["食部","shíbù","пища","Это полная форма ключа, связанного с едой. Вверху две наклонные черты образуют крышу."],"木":["木字旁","mùzìpáng","дерево","Вертикаль пересекает горизонтальную черту, а внизу расходятся две ветви. В узкой боковой форме правая ветвь может выглядеть как точка."],"阝":["左耳旁","zuǒ’ěrpáng","холм","Два штриха образуют «ушко» у левого края. Именно положение слева указывает на связь с 阜, ключом со значением «холм»."],"阝右":["右耳旁","yòu’ěrpáng","поселение","Два штриха образуют «ушко» у правого края. Именно положение справа указывает на связь с 邑, ключом со значением «поселение»."],"刂":["立刀旁","lìdāopáng","нож","Две вертикальные черты разной длины. У длинной есть крючок. Это боковая форма 刀."],"寸":["寸部","cùnbù","цунь","Найди короткую горизонталь, вертикаль с крючком и отдельную точку. Название связано с традиционной мерой длины."],"里":["里部","lǐbù","внутри","Для запоминания формы представь 田 «поле» над 土 «землёй». Вертикальная черта соединяет верх и низ."],"丨":["竖","shù","вертикальная черта","Одна вертикальная черта. При письме её ведут сверху вниз. Как черту её называют 竖 (shù), а в словарях для 丨 встречается чтение gǔn."]};
+const chainMeanings={"大学校":["учёба","школа"],"手机场":["устройство","площадка"],"超市场":["рынок, торговля","площадка"],"外公园":["обозначение дедушки","сад, парк"],"女儿子":["ребёнок","сын"],"东北边":["север","сторона"],"课本子":["книга","суффикс существительного"],"大家人":["дом, семья","человек"],"西南边":["юг","сторона"],"汉语法":["язык","правила"],"王朋友":["Пэн, личное имя","друг"],"西北边":["север","сторона"],"书法语":["способ, техника","язык"],"大学生":["учёба","учащийся"],"口语法":["речь","правила"],"东南边":["юг","сторона"],"哪儿子":["суффикс со значением места","сын"],"俄语法":["язык","правила"],"语法国":["правила","страна"],"法语法":["язык","правила"]};
+const lex=new Map(Object.entries({"东":["dōng","восток"],"中":["zhōng","середина"],"书":["shū","книга"],"人":["rén","человек"],"俄":["É","Россия"],"儿":["ér","ребёнок"],"公":["gōng","общий"],"前":["qián","впереди"],"北":["běi","север"],"医":["yī","медицина"],"南":["nán","юг"],"友":["yǒu","друг"],"右":["yòu","справа"],"哪":["nǎ","какой"],"园":["yuán","сад"],"国":["guó","страна"],"场":["chǎng","площадка"],"堂":["táng","зал"],"外":["wài","снаружи"],"大":["dà","большой"],"女":["nǚ","женщина"],"子":["zǐ","сын"],"字":["zì","иероглиф"],"学":["xué","учиться"],"家":["jiā","семья"],"宿":["sù","ночевать"],"对":["duì","напротив"],"局":["jú","отделение"],"左":["zuǒ","слева"],"市":["shì","рынок"],"店":["diàn","магазин"],"手":["shǒu","рука"],"操":["cāo","упражняться"],"旁":["páng","сбоку"],"朋":["péng","друг"],"本":["běn","корень"],"机":["jī","механизм"],"校":["xiào","школа"],"汉":["Hàn","китайский"],"河":["hé","река"],"法":["fǎ","правило"],"流":["liú","течь"],"王":["Wáng","Ван"],"生":["shēng","рождаться"],"舍":["shè","жильё"],"药":["yào","лекарство"],"行":["háng","фирма"],"西":["xī","запад"],"语":["yǔ","язык"],"课":["kè","урок"],"超":["chāo","превышать"],"边":["biān","сторона"],"近":["jìn","близко"],"邮":["yóu","почта"],"银":["yín","серебро"],"间":["jiān","между"],"附":["fù","рядом"],"院":["yuàn","двор"],"面":["miàn","сторона"],"饭":["fàn","еда"],"馆":["guǎn","заведение"],"钅":["jīnzìpáng","металл"],"扌":["tíshǒupáng","рука"],"饣":["shízìpáng","еда"],"艹":["cǎozìtóu","трава"],"宀":["bǎogàitóu","крыша"],"八":["bā","восемь"],"氵":["sāndiǎnshuǐ","вода"],"口":["kǒu","рот"],"匚":["sānkuàngr","открытая рамка"],"工":["gōngbù","работа"],"走":["zǒu","идти"],"方":["fāng","сторона"],"食":["shí","еда"],"木":["mù","дерево"],"阝":["zuǒ’ěrpáng","холм"],"阝右":["yòu’ěrpáng","поселение"],"刂":["lìdāopáng","нож"],"寸":["cùnbù","цунь"],"里":["lǐ","внутри"],"丨":["shù","вертикальная черта"],"银行":["yínháng","банк"],"银□在学校旁边。":["Yín□ zài xuéxiào pángbiān.","Банк рядом со школой."],"药店":["yàodiàn","аптека"],"医院对面有一家药□。":["Yīyuàn duìmiàn yǒu yì jiā yào□.","Напротив больницы есть аптека."],"饭馆":["fànguǎn","ресторан"],"我们在饭□吃饭。":["Wǒmen zài fàn□ chīfàn.","Мы едим в ресторане."],"医院":["yīyuàn","больница"],"妈妈是医生，在医□工作。":["Māma shì yīshēng, zài yī□ gōngzuò.","Мама врач и работает в больнице."],"超市":["chāoshì","супермаркет"],"我家附近有一个超□。":["Wǒ jiā fùjìn yǒu yí ge chāo□.","Рядом с моим домом есть супермаркет."],"公园":["gōngyuán","парк"],"公□里有很多花。":["Gōng□ li yǒu hěn duō huā.","В парке много цветов."],"操场":["cāochǎng","спортивная площадка"],"学校的操□很大。":["Xuéxiào de cāo□ hěn dà.","В школе большая спортивная площадка."],"食堂":["shítáng","столовая"],"学生都在食□吃饭。":["Xuésheng dōu zài shí□ chīfàn.","Все студенты едят в столовой."],"宿舍":["sùshè","общежитие"],"我住在学生宿□。":["Wǒ zhù zài xuésheng sù□.","Я живу в студенческом общежитии."],"机场":["jīchǎng","аэропорт"],"飞机在哪儿？在机□。":["Fēijī zài nǎr? Zài jī□.","Где самолёт? В аэропорту."],"邮局":["yóujú","почта"],"我去邮□寄信。":["Wǒ qù yóu□ jì xìn.","Я иду на почту отправить письмо."],"河流":["héliú","река"],"地图上有山，也有河□。":["Dìtú shang yǒu shān, yě yǒu hé□.","На карте есть и горы, и реки."],"左边":["zuǒbian","слева"],"← 猫在书包左□。":["Māo zài shūbāo zuǒ□.","Кошка слева от сумки."],"右边":["yòubian","справа"],"狗在书包右□。→":["Gǒu zài shūbāo yòu□.","Собака справа от сумки."],"前面":["qiánmiàn","впереди"],"我在老师后面，老师在我前□。":["Wǒ zài lǎoshī hòumiàn, lǎoshī zài wǒ qián□.","Я позади учителя, он впереди меня."],"对面":["duìmiàn","напротив"],"学校在这边，银行在对□。":["Xuéxiào zài zhèbian, yínháng zài duì□.","Школа на этой стороне, банк напротив."],"旁边":["pángbiān","рядом"],"我和姐姐坐在一起。她在我旁□。":["Wǒ hé jiějie zuò zài yìqǐ. Tā zài wǒ páng□.","Мы с сестрой сидим вместе. Она рядом со мной."],"附近":["fùjìn","поблизости"],"书店离我家很近，就在我家附□。":["Shūdiàn lí wǒ jiā hěn jìn, jiù zài wǒ jiā fù□.","Книжный магазин совсем близко к моему дому."],"里面":["lǐmiàn","внутри"],"书在书包里□。":["Shū zài shūbāo lǐ□.","Книга внутри сумки."],"中间":["zhōngjiān","между"],"公园在学校和超市的中□。":["Gōngyuán zài xuéxiào hé chāoshì de zhōng□.","Парк между школой и супермаркетом."],"大学":["dàxué","университет"],"学校":["xuéxiào","школа"],"哥哥在大□，我在小学。":["Gēge zài dà□, wǒ zài xiǎoxué.","Старший брат учится в университете, а я в начальной школе."],"老师和学生都在□□。":["Lǎoshī hé xuésheng dōu zài □□.","Учителя и ученики в школе."],"手机":["shǒujī","телефон"],"我的手□在书包里。":["Wǒ de shǒu□ zài shūbāo li.","Мой телефон в сумке."],"爸爸坐飞机去北京，我送他去□□。":["Bàba zuò fēijī qù Běijīng, wǒ sòng tā qù □□.","Папа летит в Пекин, я провожаю его в аэропорт."],"市场":["shìchǎng","рынок"],"我们去超□买面包。":["Wǒmen qù chāo□ mǎi miànbāo.","Мы идём за хлебом в супермаркет."],"妈妈去□□买菜。":["Māma qù □□ mǎi cài.","Мама идёт на рынок за овощами."],"外公":["wàigōng","дедушка по маме"],"妈妈的爸爸是我的外□。":["Māma de bàba shì wǒ de wài□.","Папа мамы — мой дедушка."],"□□里有树，也有花。":["□□ li yǒu shù, yě yǒu huā.","В парке есть и деревья, и цветы."],"女儿":["nǚ'ér","дочь"],"儿子":["érzi","сын"],"我是爸爸妈妈的女□。":["Wǒ shì bàba māma de nǚ□.","Я дочь своих родителей."],"弟弟是爸爸妈妈的□□。":["Dìdi shì bàba māma de □□.","Младший брат — сын моих родителей."],"东北":["dōngběi","северо-восток"],"北边":["běibian","северная сторона"],"↗ 东□":["Dōng□","Северо-восток"],"↑ □□":["□□","На севере"],"课本":["kèběn","учебник"],"本子":["běnzi","тетрадь"],"这是我的汉语课□。":["Zhè shì wǒ de Hànyǔ kè□.","Это мой учебник китайского."],"我在□□上写汉字。":["Wǒ zài □□ shang xiě Hànzì.","Я пишу иероглифы в тетради."],"大家":["dàjiā","все"],"家人":["jiārén","члены семьи"],"大□好！":["Dà□ hǎo!","Всем привет!"],"爸爸、妈妈和姐姐都是我的□□。":["Bàba, māma hé jiějie dōu shì wǒ de □□.","Папа, мама и сестра — моя семья."],"西南":["xīnán","юго-запад"],"南边":["nánbian","южная сторона"],"↙ 西□":["Xī□","Юго-запад"],"↓ □□":["□□","На юге"],"汉语":["Hànyǔ","китайский язык"],"语法":["yǔfǎ","грамматика"],"中国人说汉□。":["Zhōngguó rén shuō Hàn□.","Китайцы говорят на китайском."],"“在”和“有”怎么用？这是□□问题。":["“Zài” hé “yǒu” zěnme yòng? Zhè shì □□ wèntí.","Как употреблять 在 и 有? Это вопрос грамматики."],"王朋":["Wáng Péng","Ван Пэн"],"朋友":["péngyou","друг"],"他姓王，叫王□。":["Tā xìng Wáng, jiào Wáng □.","Его фамилия Ван, его зовут Ван Пэн."],"我们是好□□。":["Wǒmen shì hǎo □□.","Мы хорошие друзья."],"西北":["xīběi","северо-запад"],"↖ 西□":["Xī□","Северо-запад"],"书法":["shūfǎ","каллиграфия"],"法语":["Fǎyǔ","французский язык"],"我用毛笔写字，学习书□。":["Wǒ yòng máobǐ xiě zì, xuéxí shū□.","Я пишу кистью и учусь каллиграфии."],"法国人说□□。":["Fǎguó rén shuō □□.","Французы говорят по-французски."],"学生":["xuésheng","студент"],"姐姐在大□学汉语。":["Jiějie zài dà□ xué Hànyǔ.","Сестра учит китайский в университете."],"她不是老师，是□□。":["Tā bú shì lǎoshī, shì □□.","Она студентка, не преподаватель."],"口语":["kǒuyǔ","устная речь"],"我想多说汉语，练习口□。":["Wǒ xiǎng duō shuō Hànyǔ, liànxí kǒu□.","Хочу больше говорить по-китайски и тренировать устную речь."],"今天我们学□□，看“在”怎么用。":["Jīntiān wǒmen xué □□, kàn “zài” zěnme yòng.","Сегодня на грамматике разбираем 在."],"东南":["dōngnán","юго-восток"],"↘ 东□":["Dōng□","Юго-восток"],"哪儿":["nǎr","где"],"我的书在哪□？":["Wǒ de shū zài nǎ□?","Где моя книга?"],"他是我爸爸的□□，是我哥哥。":["Tā shì wǒ bàba de □□, shì wǒ gēge.","Он сын моего папы и мой старший брат."],"俄语":["Éyǔ","русский язык"],"俄罗斯人说俄□。":["Éluósī rén shuō É□.","Россияне говорят по-русски."],"我有一本汉语□□书。":["Wǒ yǒu yì běn Hànyǔ □□ shū.","У меня есть учебник грамматики китайского языка."],"法国":["Fǎguó","Франция"],"今天我们学汉语语□。":["Jīntiān wǒmen xué Hànyǔ yǔ□.","Сегодня изучаем грамматику китайского языка."],"巴黎在□□。":["Bālí zài □□.","Париж во Франции."],"安娜会说法□。":["Ānnà huì shuō Fǎ□.","Анна говорит по-французски."],"这个句子对吗？我们看看□□。":["Zhège jùzi duì ma? Wǒmen kànkan □□.","Правильно ли составлено предложение? Сверимся с грамматикой."],"部首":["bùshǒu","ключ"],"组词":["zǔcí","слово"],"提示":["tíshì","подсказка"],"再看看部首和第二个字。":["Zài kànkan bùshǒu hé dì èr ge zì.","Проверь ключ и второй иероглиф."],"再找找部首。":["Zài zhǎozhao bùshǒu.","Поищи ключ ещё раз."],"再选第二个字。":["Zài xuǎn dì èr ge zì.","Проверь второй иероглиф."],"再看看上面的词。":["Zài kànkan shàngmian de cí.","Проверь верхнее слово."],"再看看下面的词。":["Zài kànkan xiàmian de cí.","Проверь нижнее слово."]}));
+const aids=(p,t)=>'<span class="py" lang="zh-Latn">'+p+'</span><span class="tr" lang="ru">'+t+'</span>';
+function gloss(z){
+ if(!lex.has(z))throw Error('Missing '+z);
+ return aids(...lex.get(z));
+}
+const zh=z=>'<span class="han">'+z+'</span>'+gloss(z);
+const groups=[words,chains],boxes=['#radicals','#links'],total=words.length+chains.length;
+const storageKey='grammar5.dictionary.keys.v1';
+let state={},saved=true;
+try{state=JSON.parse(localStorage.getItem(storageKey))||{};if(typeof state!=='object'||Array.isArray(state))state={}}catch{saved=false}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(state));saved=true}catch{saved=false}
+}
+const sections=[...document.querySelectorAll('main section')];
+const aidsKey=storageKey+'.aids';
+let settings={};
+try{settings=JSON.parse(localStorage.getItem(aidsKey))||{}}catch{}
+const flags=['py','tr'];
+const toggles=(global=false)=>'<div class="switches">'+flags.map((f,i)=>'<button class="pill switch" data-flag="'+f+'" aria-pressed="false" aria-label="'+(i?'Перевод':'Пиньинь')+(global?' для всех упражнений':' в этом упражнении')+'">'+(i?'Перевод':'Пиньинь')+'</button>').join('')+'</div>';
+function displayAids(){
+ for(const f of flags){
+  const n=sections.filter(s=>s.classList.contains('with-'+f)).length;
+  const btn=$('.bar [data-flag="'+f+'"]');
+  btn.setAttribute('aria-pressed',n===0?'false':n===sections.length?'true':'mixed');
+  btn.title=(n===sections.length?'Скрыть':'Показать')+' во всех упражнениях';
+  sections.forEach(s=>s.querySelector('[data-flag="'+f+'"]').setAttribute('aria-pressed',s.classList.contains('with-'+f)));
+ }
+}
+function toggle(f,section){
+ const scope=section?[section]:sections,show=!scope.every(s=>s.classList.contains('with-'+f));
+ const anchor=[...document.querySelectorAll('section, article')].filter(e=>e.getBoundingClientRect().top<=100&&e.getBoundingClientRect().bottom>=100).pop();
+ const y=anchor?.getBoundingClientRect().top;
+ scope.forEach(s=>s.classList.toggle('with-'+f,show));
+ displayAids();
+ if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'});
+ try{localStorage.setItem(aidsKey,JSON.stringify(sections.map(s=>flags.filter(k=>s.classList.contains('with-'+k)))))}catch{}
+}
+$('.brand').insertAdjacentHTML('afterend',toggles(true));
+sections.forEach((s,i)=>{
+ s.querySelector('.heading').insertAdjacentHTML('beforeend',toggles());
+ for(const f of flags)if(settings[i]?.includes?.(f))s.classList.add('with-'+f);
+});
+document.querySelectorAll('.switch').forEach(b=>b.onclick=()=>toggle(b.dataset.flag,b.closest('section')));
+displayAids();
+const items=[];
+const option=v=>'<button class="tile" data-zh="'+v+'" aria-pressed="false">'+zh(v)+'</button>';
+const strip=s=>[...s].map(option).join('');
+function solution(g,d){
+ if(g===0)return zh(d[0]);
+ if(g===1)return '<span class="sol-pair"><span>'+zh(d[0].slice(0,2))+'</span><i>→</i><span>'+zh(d[0].slice(1))+'</span></span>';
+}
+function make(g,d,i){
+ const id='q'+g+'-'+i,el=document.createElement('article');
+ const num=String(i+1).padStart(2,'0');
+ el.className='item'+(g===1?' chain':'');el.id=id;
+ el.setAttribute('aria-label','第'+num+'题');
+ let body='',hint='',expected=[],choices=[];
+ if(g===0){
+  expected=[d[2].indexOf(d[1]),d[2].length+d[3].indexOf(d[0][1])];
+  choices=[...d[2],...d[3]];
+  hint=zh(d[4]);
+  const keyButtons=[...d[2]].map(symbol=>{
+   const k=symbol==='阝'&&d[0]==='邮局'?'阝右':symbol;
+   const [name,py,ru]=keys[k];
+   return '<button class="tile" data-zh="'+symbol+'" data-key="'+k+'" aria-expanded="false" aria-controls="'+id+'key" aria-pressed="false"><span class="han">'+symbol+'</span>'+aids(py,ru)+'</button>';
+  }).join('');
+  body='<div class="word"><div class="paper"><span class="cell">'+d[0][0]+'</span><span class="cell blank"></span></div><div class="pick"><span class="label">'+zh('部首')+'</span>'+keyButtons+'<span class="label">'+zh('组词')+'</span>'+strip(d[3])+'</div></div>';
+ }else if(g===1){
+  expected=[d[1].indexOf(d[0][1]),d[1].indexOf(d[0][2])];
+  choices=[...d[1]];
+  hint='<div>① '+zh(d[2])+'</div><div>② '+zh(d[3])+'</div>';
+  body='<div class="word"><div class="paper"><span class="cell">'+d[0][0]+'</span><button class="cell blank" data-num="1" aria-label="第一个空"></button><span class="cell mirror" aria-hidden="true"></span><button class="cell blank" data-num="2" aria-label="第二个空"></button></div><div class="bank">'+strip(d[1])+'</div></div>';
+ }
+ el.innerHTML='<div class="item-head"><span class="num">'+num+'</span><span class="result" role="status"></span><button class="help" aria-expanded="false" aria-controls="'+id+'h"><svg aria-hidden="true"><use href="#hint"/></svg><span>'+zh('提示')+'</span></button></div>'+body+'<div class="note" id="'+id+'h" hidden>'+hint+'</div>';
+ if(g===1){
+  const meanings=document.createElement('div');
+  meanings.className='chain-meanings';
+  meanings.hidden=true;
+  meanings.setAttribute('role','status');
+  el.querySelector('.word').after(meanings);
+ }
+ $(boxes[g]).append(el);
+ const get=s=>el.querySelector(s),all=s=>[...el.querySelectorAll(s)];
+ const buttons=all('.tile'),blanks=all('.blank'),status=get('.result');
+ let info;
+ if(!g){
+  info=document.createElement('aside');info.className='keyinfo';info.id=id+'key';info.lang='ru';info.hidden=true;info.setAttribute('aria-live','polite');
+  get('.word').after(info);
+ }
+ function explain(j){
+  buttons.slice(0,3).forEach((b,k)=>b.setAttribute('aria-expanded',k===j));
+  if(j==null){info.hidden=true;info.replaceChildren();return}
+  const b=buttons[j], [name,pronunciation,meaning,description]=keys[b.dataset.key];
+  info.hidden=false;
+  info.innerHTML='<div class="keyhead"><span class="shape" lang="zh-Hans">'+b.dataset.zh+'</span><div><b lang="zh-Hans">'+name+'</b><div class="reading-name" lang="zh-Latn">'+pronunciation+'</div></div><button aria-label="Закрыть объяснение">×</button></div><p><strong>Ключ «'+meaning+'».</strong> '+description.replace(/[一-鿿]+/gu,'<span lang="zh-Hans">$&</span>')+'</p>';
+  info.querySelector('button').onclick=()=>{explain(null);b.focus({preventScroll:true})};
+ }
+ const answer=state[id];
+ let a=Array.isArray(answer)&&answer.length<=expected.length&&answer.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<choices.length))?answer:[];
+ let active=a[0]===expected[0]?1:0;
+ get('.word').insertAdjacentHTML('afterbegin','<div class="word-guide"></div>');
+ const item={el,g,good:false,reset(){a=[];active=0;if(!g)explain(null);get('.note').hidden=true;get('.help').setAttribute('aria-expanded','false');paint()}};
+ items.push(item);
+ const show=j=>choices[a[j]]??'';
+ const check=(node,k,complete)=>{
+  node.classList.toggle('yes',complete&&a[k]===expected[k]);
+  node.classList.toggle('no',complete&&a[k]!==expected[k]);
+ };
+ function paint(){
+  const complete=expected.every((v,k)=>a[k]!=null);
+  const good=expected.every((v,k)=>a[k]===v);
+  item.good=good;
+  let feedback='';
+  {
+   const initial=lex.get(d[0][0])[0],py=k=>show(k)?lex.get(show(k))[0]:'□';
+   const first=lex.get(d[0].slice(0,2)),last=g===1?lex.get(d[0].slice(1)):null;
+   const one=show(g===0?1:0)===d[0][1]?first[0]:initial+' '+py(g===0?1:0);
+   get('.word-guide').innerHTML=aids(one+(last?' → '+(good?last[0]:py(0)+' '+py(1)):''),first[1]+(last?' → '+last[1]:''));
+   get('.word-guide').hidden=good;
+  }
+  if(g===0){
+   blanks[0].textContent=show(1);check(blanks[0],1,complete);
+   buttons.forEach((b,j)=>{
+    const row=j<3?0:1,selected=a[row]===j;
+    b.setAttribute('aria-pressed',selected);b.setAttribute('aria-label',(row?'组词，':'部首，')+choices[j]);
+    check(b,row,selected&&complete);
+   });
+   feedback=a[0]!==expected[0]?(a[1]!==expected[1]?'再看看部首和第二个字。':'再找找部首。'):'再选第二个字。';
+  }else if(g===1){
+   const upperCorrect=a[0]===expected[0];
+   const confirmed=[upperCorrect,upperCorrect&&a[1]===expected[1]];
+   blanks.forEach((b,k)=>{
+    b.textContent=show(k);b.dataset.active=active===k;
+    b.setAttribute('aria-pressed',active===k);
+    b.setAttribute('aria-label',(k?'第二个空':'第一个空')+(show(k)?'，'+show(k):''));
+    check(b,k,a[k]!=null&&(k===0||upperCorrect));
+   });
+   const mirror=get('.mirror');
+   mirror.textContent=show(0);
+   mirror.classList.toggle('yes',upperCorrect);
+   buttons.forEach((b,j)=>{
+    b.setAttribute('aria-pressed',a.includes(j));
+    b.classList.toggle('yes',confirmed.some((ok,k)=>ok&&a[k]===j));
+   });
+   const meanings=get('.chain-meanings');
+   const notes=confirmed.flatMap((ok,k)=>{
+    if(!ok)return [];
+    const word=d[0].slice(k,k+2);
+    const [,translation]=lex.get(word);
+    const wordLine='<p lang="ru"><span class="han" lang="zh-Hans">'+word+'</span> — '+translation+'</p>';
+    const characterLine='<p class="character-meaning" lang="ru"><span class="han" lang="zh-Hans">'+show(k)+'</span> — '+chainMeanings[d[0]][k]+'</p>';
+    return '<div class="chain-meaning">'+wordLine+characterLine+'</div>';
+   }).join('');
+   if(meanings.innerHTML!==notes)meanings.innerHTML=notes;
+   meanings.hidden=!notes;
+   feedback=upperCorrect?'再看看下面的词。':'再看看上面的词。';
+  }
+  status.classList.toggle('err',complete&&!good);
+  status.innerHTML=!complete?'':good?'✓ '+solution(g,d):'× '+zh(feedback);
+  el.classList.toggle('solved',good);
+ }
+ function change(){state[id]=a;paint();save();progress()}
+ get('.help').onclick=e=>{
+  const note=get('.note');note.hidden=!note.hidden;e.currentTarget.setAttribute('aria-expanded',!note.hidden);
+ };
+ if(g===1)blanks.forEach((b,k)=>b.onclick=()=>{active=k;paint()});
+ buttons.forEach((b,j)=>b.onclick=()=>{
+  if(g===0){a[j<3?0:1]=j;if(j<3)explain(j)}
+  if(g===1){
+   a[active]=j;
+   active=a[0]===expected[0]?1:0;
+  }
+  change();
+ });
+ paint();
+}
+function progress(){
+ const done=items.filter(x=>x.good).length;
+ $('#progress').max=total;$('#progress').value=done;$('#score').textContent=done+' / '+total;
+ document.querySelectorAll('section').forEach((section,k)=>{
+  const part=items.filter(x=>x.g===k);
+  const n=part.filter(x=>x.good).length;
+  document.querySelectorAll('.count')[k].textContent=n+' / '+part.length;
+  section.querySelector('.bottom strong').textContent=n===part.length?'Все верно!':'Верно '+n+' из '+part.length;
+ });
+ $('#summary').textContent=done===total?'Готово! Все '+total+' заданий решены верно.':'Выполнено верно '+done+' из '+total;
+ const first=items.find(x=>!x.good);
+ $('#review').href=first?'#'+first.el.id:'#top';
+ $('#review').textContent=first?'К нерешённому':'К началу';
+ $('#saveMsg').textContent=saved?'Ответы сохраняются в этом браузере.':'Сохранение недоступно. Ответы останутся до закрытия страницы.';
+}
+groups.forEach((group,g)=>group.forEach((d,i)=>make(g,d,i)));
+$('#printPage').onclick=()=>window.print();
+$('#restart').onclick=$('#again').onclick=()=>{$('#confirm').returnValue='cancel';$('#confirm').showModal()};
+$('#confirm').onclose=()=>{
+ if($('#confirm').returnValue!=='reset')return;
+ state={};items.forEach(x=>x.reset());save();progress();window.scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
+};
+progress();
+</script>
+</body>
+</html>
